@@ -63,7 +63,7 @@ export function useHID(
       // Read RGB config
       const rgb = await hidDevice.readRgbConfig();
       if (rgb) {
-        setLedEffect(rgb.ledEffect);
+        setLedEffect(rgb.ledEffect > 1 ? rgb.ledEffect : 3);
         const newRgb: Record<number, string> = {};
         for (let i = 0; i < 5; i++) {
           const b = rgb.colors[i * 3] || 0;
@@ -131,7 +131,8 @@ export function useHID(
         colorsArr[i * 3 + 1] = r;
         colorsArr[i * 3 + 2] = g;
       }
-      await hidDevice.writeRgbConfig(colorsArr, ledEffect, lightEnabled);
+      const effectToUse = (ledEffect && ledEffect > 1) ? ledEffect : 3;
+      await hidDevice.writeRgbConfig(colorsArr, effectToUse, lightEnabled);
 
       setWriteProgress(100);
       setTimeout(() => setWriteProgress(0), 1000);
@@ -140,7 +141,7 @@ export function useHID(
       setWriteProgress(0);
       onNotification?.('Failed to write config: ' + e.message, 'error');
     }
-  }, [modeConfig, keyConfigs, rgbColors, ledEffect, onNotification]);
+  }, [modeConfig, keyConfigs, rgbColors, ledEffect, lightEnabled, onNotification]);
 
   const updateKeyConfig = useCallback((keyNum: number, config: KeyConfig) => {
     setKeyConfigs(prev => ({ ...prev, [keyNum]: config }));
@@ -195,6 +196,7 @@ export function useHID(
         const effectToUse = (ledEffect && ledEffect > 1) ? ledEffect : 3;
         
         await hidDevice.writeRgbConfig(colorsArr, effectToUse, true);
+        setLedEffect(effectToUse);
       }
       setLightEnabled(newState);
       onNotification?.(`Light ${newState ? 'enabled' : 'disabled'}`, 'success');

@@ -736,8 +736,8 @@ export class EleksMakerHID {
       }
       console.log('[HID] Writing RGB OFF (sending black colors & buffer[7]=0)');
     } else {
-      // Light ON: Send color data + ledEffect > 0 + guard buffer[7] >= 1
-      buffer[21] = ledEffect > 0 ? ledEffect : 1;
+      // Light ON: Send color data + active ledEffect (> 1, fallback to 3) + guard buffer[7] >= 1
+      buffer[21] = (ledEffect && ledEffect > 1) ? ledEffect : 3;
       for (let i = 0; i < Math.min(colors.length, 15); i++) {
         buffer[5 + i] = colors[i] & 0xFF;
       }

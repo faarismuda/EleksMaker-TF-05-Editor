@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://faarismuda.github.io/EleksMaker-TF-05-Editor/sitemap.xml

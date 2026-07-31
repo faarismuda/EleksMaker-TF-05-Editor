@@ -300,6 +300,37 @@ button:focus-visible {
   transform: translateY(1px);
 }
 
+.icon-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 6px;
+  color: var(--text-muted);
+  transition: all 0.2s ease;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  text-decoration: none;
+}
+
+.icon-btn:hover {
+  color: var(--text-main);
+  background-color: var(--bg-surface);
+}
+
+.icon-btn:active {
+  transform: translateY(1px);
+}
+
+.header-divider {
+  width: 1px;
+  height: 20px;
+  background-color: var(--border-dim);
+  margin: 0 4px;
+}
+
 .hardware-knob {
   border-radius: 50%;
   background: conic-gradient(from 180deg at 50% 50%, var(--bg-surface) 0deg, var(--bg-surface-elevated) 180deg, var(--bg-surface) 360deg);

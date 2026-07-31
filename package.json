@@ -1,0 +1,43 @@
+{
+  "name": "eleksmaker-tf-05-editor",
+  "private": true,
+  "version": "0.1.0",
+  "description": "A browser-based WebHID configurator for compatible EleksMaker TouchFish Keyboard TF-05 macropads.",
+  "keywords": [
+    "eleksmaker",
+    "tf-05",
+    "touchfish",
+    "macropad",
+    "webhid",
+    "keyboard-configurator"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/faarismuda/EleksMaker-TF-05-Editor.git"
+  },
+  "bugs": {
+    "url": "https://github.com/faarismuda/EleksMaker-TF-05-Editor/issues"
+  },
+  "homepage": "https://faarismuda.github.io/EleksMaker-TF-05-Editor/",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc -b && vite build",
+    "lint": "oxlint",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "lucide-react": "^1.27.0",
+    "react": "^19.2.7",
+    "react-dom": "^19.2.7"
+  },
+  "devDependencies": {
+    "@types/node": "^24.13.2",
+    "@types/react": "^19.2.17",
+    "@types/react-dom": "^19.2.3",
+    "@vitejs/plugin-react": "^6.0.3",
+    "oxlint": "^1.71.0",
+    "typescript": "~6.0.2",
+    "vite": "^8.1.1"
+  }
+}

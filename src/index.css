@@ -1,0 +1,400 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Roboto+Mono:wght@400;500&display=swap');
+
+:root {
+  /* Restrained Theme - Deep dark with neon cyan */
+  --bg-app: oklch(20% 0.01 260); /* Very dark, slightly cool slate */
+  --bg-surface: oklch(25% 0.01 260);
+  --bg-surface-elevated: oklch(30% 0.01 260);
+  --bg-surface-active: oklch(35% 0.01 260);
+  
+  --border-dim: oklch(35% 0.01 260);
+  --border-focus: oklch(75% 0.15 200); /* Neon cyan accent */
+  
+  --text-main: oklch(90% 0.005 260);
+  --text-muted: oklch(65% 0.01 260);
+  
+  --accent: oklch(75% 0.15 200);
+  --accent-hover: oklch(80% 0.15 200);
+  --accent-glow: oklch(75% 0.15 200 / 0.2);
+
+  --font-sans: 'Inter', system-ui, sans-serif;
+  --font-mono: 'Roboto Mono', monospace;
+
+  /* Macropad specifics */
+  --key-size: 100px;
+  --key-gap: 20px;
+  --knob-size: 100px;
+  --label-size: 11px;
+  --label-pad: 4px 6px;
+  --key-pad-top: 16px;
+  --label-gap: 4px;
+}
+
+@media (max-width: 768px) {
+  :root {
+    --key-size: 70px;
+    --knob-size: 70px;
+    --key-gap: 16px;
+    --label-size: 9px;
+    --label-pad: 2px 4px;
+    --key-pad-top: 12px;
+    --label-gap: 3px;
+  }
+
+  .key-number {
+    font-size: 9px !important;
+    padding: 1px 4px !important;
+    top: 3px !important;
+    left: 3px !important;
+  }
+}
+
+@media (max-width: 480px) {
+  :root {
+    --key-size: 55px;
+    --knob-size: 55px;
+    --key-gap: 10px;
+    --label-size: 8px;
+    --label-pad: 1px 3px;
+    --key-pad-top: 8px;
+    --label-gap: 2px;
+  }
+  
+  .hide-on-mobile {
+    display: none !important;
+  }
+  
+  .header-title {
+    font-size: 14px !important;
+  }
+  
+  .header-btn {
+    padding: 8px 12px !important;
+    font-size: 11px !important;
+  }
+  
+  .desktop-tabs {
+    display: none !important;
+  }
+  
+  .mobile-nav {
+    display: flex !important;
+  }
+  
+  .editor-container {
+    height: calc(100vh - 64px - 56px) !important;
+  }
+  
+  .key-number {
+    font-size: 8px !important;
+    padding: 1px 3px !important;
+    top: 2px !important;
+    left: 2px !important;
+  }
+}
+
+.editor-container {
+  height: calc(100vh - 64px);
+}
+
+.mobile-nav {
+  display: none;
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 56px;
+  background-color: var(--bg-app);
+  border-top: 1px solid var(--border-dim);
+  z-index: 100;
+  justify-content: space-around;
+  align-items: center;
+  padding: 0 16px;
+  padding-bottom: env(safe-area-inset-bottom);
+}
+
+.mobile-nav-btn {
+  flex: 1;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  font-size: 10px;
+  font-weight: 600;
+  color: var(--text-muted);
+  transition: color 0.2s;
+}
+
+.mobile-nav-btn.active {
+  color: var(--accent);
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background-color: var(--bg-app);
+  color: var(--text-main);
+  font-family: var(--font-sans);
+  min-height: 100vh;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Typography utilities */
+h1, h2, h3, h4 {
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+
+button {
+  font-family: inherit;
+  cursor: pointer;
+  border: none;
+  background: none;
+  color: inherit;
+  outline: none;
+}
+
+button:focus-visible {
+  box-shadow: 0 0 0 2px var(--bg-app), 0 0 0 4px var(--accent) !important;
+}
+
+/* Custom Scrollbars */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--border-dim);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--text-muted);
+}
+
+::-webkit-scrollbar-corner {
+  background: transparent;
+}
+
+/* Custom Selection */
+::selection {
+  background-color: var(--accent);
+  color: #000;
+}
+
+/* Smooth layout transitions */
+.transition-all {
+  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* Animations */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.animate-fade-in {
+  animation: fadeIn 0.4s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+/* Macropad Key Styling Base */
+.hardware-key {
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-dim);
+  border-radius: 8px;
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.3), 
+              inset 0 1px 0 rgba(255, 255, 255, 0.05);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.15s ease-out;
+  position: relative;
+  overflow: hidden;
+  flex-shrink: 0;
+  aspect-ratio: 1 / 1;
+  min-height: 0;
+  min-width: 0;
+}
+
+.key-number {
+  position: absolute;
+  top: 4px;
+  left: 4px;
+  font-size: 10px;
+  font-weight: 700;
+  color: var(--text-muted);
+  background-color: var(--bg-surface-elevated);
+  padding: 2px 6px;
+  border-radius: 4px;
+  border: 1px solid var(--border-dim);
+  z-index: 10;
+}
+
+.hardware-key:hover {
+  background-color: var(--bg-surface-elevated);
+  transform: translateY(-2px);
+  box-shadow: 0 6px 12px -2px rgba(0, 0, 0, 0.4), 
+              inset 0 1px 0 rgba(255, 255, 255, 0.08);
+}
+
+.hardware-key:active {
+  transform: translateY(1px);
+  box-shadow: 0 2px 4px -1px rgba(0, 0, 0, 0.4), 
+              inset 0 1px 0 rgba(255, 255, 255, 0.02);
+}
+
+.color-btn:hover {
+  transform: scale(1.15) !important;
+  z-index: 10;
+}
+
+.action-btn:hover:not(:disabled) {
+  border-color: var(--accent) !important;
+  box-shadow: 0 0 8px var(--accent-glow);
+}
+
+.action-btn:disabled {
+  opacity: 0.5;
+}
+
+.hardware-key.selected {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 1px var(--accent),
+              0 8px 16px -4px var(--accent-glow);
+}
+
+.primary-btn {
+  transition: all 0.2s ease;
+}
+.primary-btn:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px var(--accent-glow) !important;
+  filter: brightness(1.1);
+}
+.primary-btn:active {
+  transform: translateY(1px);
+}
+
+.secondary-btn {
+  transition: all 0.2s ease;
+}
+.secondary-btn:hover:not(:disabled) {
+  border-color: var(--accent) !important;
+  box-shadow: 0 0 8px var(--accent-glow);
+  color: var(--text-main);
+}
+.secondary-btn:active:not(:disabled) {
+  transform: translateY(1px);
+}
+
+.hardware-knob {
+  border-radius: 50%;
+  background: conic-gradient(from 180deg at 50% 50%, var(--bg-surface) 0deg, var(--bg-surface-elevated) 180deg, var(--bg-surface) 360deg);
+  border: 2px solid var(--border-dim);
+  box-shadow: 0 8px 16px -4px rgba(0, 0, 0, 0.5),
+              inset 0 2px 4px rgba(255, 255, 255, 0.1);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.2s ease-out;
+  flex-shrink: 0;
+  aspect-ratio: 1 / 1;
+}
+
+.hardware-knob:hover {
+  border-color: var(--text-muted);
+}
+
+.hardware-knob.selected {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 1px var(--accent),
+              0 8px 16px -4px var(--accent-glow),
+              inset 0 2px 4px rgba(255, 255, 255, 0.1);
+}
+
+/* Modal Styling */
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  background-color: rgba(0, 0, 0, 0.6);
+  backdrop-filter: blur(4px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 50;
+  opacity: 0;
+  animation: fadeIn 0.3s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.modal-content {
+  background-color: var(--bg-app);
+  border: 1px solid var(--border-dim);
+  border-radius: 12px;
+  padding: 32px;
+  width: 90%;
+  max-width: 600px;
+  box-shadow: 0 24px 48px -12px rgba(0, 0, 0, 0.8);
+}
+
+/* Toast Notification */
+.toast-container {
+  position: fixed;
+  bottom: 24px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 9999;
+  pointer-events: none;
+}
+
+.toast-content {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 24px;
+  border-radius: 999px;
+  font-size: 14px;
+  font-weight: 500;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.4);
+  pointer-events: auto;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.toast-content.success {
+  background: var(--bg-surface-elevated);
+  color: #34d399;
+  border-color: #059669;
+}
+
+.toast-content.info {
+  background: var(--bg-surface-elevated);
+  color: #60a5fa;
+  border-color: #2563eb;
+}
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translate(-50%, 20px);
+  }
+  to {
+    opacity: 1;
+    transform: translate(-50%, 0);
+  }
+}
+
+.animate-fade-in-up {
+  animation: fadeInUp 0.4s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
